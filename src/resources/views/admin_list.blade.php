@@ -89,7 +89,7 @@
                     @endif
                 </td>
                 <td class="table--content">
-                    <a href="{{ route('attendance.show', $attendance->id) }}" class="detail_link">詳細</a>
+                    <a href="{{ route('admin.attendance.show', $attendance->id) }}" class="detail_link">詳細</a>
                 </td>
             </tr>
             @endforeach

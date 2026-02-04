@@ -44,26 +44,16 @@
             </div>
         </div>
         @foreach ($attendance->breaks as $break)
-        <div class="detail-form__group">
-            <div class="detail-form__heading">
-                <span class="detail-form__heading-name">休憩</span>
+            <div class="detail-form__group">
+                <div class="detail-form__heading">
+                    <span class="detail-form__heading-name">休憩</span>
+                </div>
+                <div class="detail-form__content-name">
+                    <input type="time" name="breaks[{{ $break->id }}][start]" class="detail-form__input-unit" value="{{ optional($break->break_start)->format('H:i') }}" >
+                    <span class="working-time">~</span>
+                    <input type="time" name="breaks[{{ $break->id }}][end]" class="detail-form__input-unit" value="{{ optional($break->break_end)->format('H:i') }}" >
+                </div>
             </div>
-            <div class="detail-form__content-name">
-                <input type="time" name="breaks[{{ $break->id }}][start]" class="detail-form__input-unit" value="{{ optional($break->break_start)->format('H:i') }}" >
-                <span class="working-time">~</span>
-                <input type="time" name="breaks[{{ $break->id }}][end]" class="detail-form__input-unit" value="{{ optional($break->break_end)->format('H:i') }}" >
-            </div>
-        </div>
-        <div class="detail-form__group">
-            <div class="detail-form__heading">
-                <span class="detail-form__heading-name">休憩2</span>
-            </div>
-            <div class="detail-form__content-name">
-                <input type="time" name="breaks[{{ $break->id }}][start]" class="detail-form__input-unit" value="{{ optional($break->break_start)->format('H:i') }}" >
-                <span class="working-time">~</span>
-                <input type="time" name="breaks[{{ $break->id }}][end]" class="detail-form__input-unit" value="{{ optional($break->break_end)->format('H:i') }}" >
-            </div>
-        </div>
         @endforeach
         <div class="detail-form__group">
             <div class="detail-form__heading">

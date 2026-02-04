@@ -75,7 +75,7 @@
                     @endif
                 </td>
                 <td class="table--content">
-                    <a href="/attendance/detail/{id}" class="detail_link">詳細</a>
+                    <a href="{{ route('attendance.show', $attendance->id) }}" class="detail_link">詳細</a>
                 </td>
             </tr>
             @endforeach
