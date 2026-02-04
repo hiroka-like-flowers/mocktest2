@@ -63,9 +63,10 @@
                 <textarea name="note" class="detail-form__textarea" readonly>{{ old('note', $attendance->note) }}</textarea>
             </div>
         </div>
-        <button class="detail-button" type="submit">承認</button>
-        @if (session('success'))
-            <p class="detail-message">{{ session('success') }}</p>
+        @if($attendanceRequest->status === 'pending')
+            <button class="detail-button" type="submit">承認</button>
+        @else
+            <button class="detail-button" disabled>承認済み</button>
         @endif
     </form>
 </div>

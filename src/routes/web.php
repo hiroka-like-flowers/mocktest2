@@ -15,17 +15,18 @@ use Illuminate\Support\Facades\Route;
 |
 */
 /* user */
-Route::get('/user_attendance', [AttendanceController::class, 'index'])->name('attendance.index');/* 勤怠登録画面 */
+Route::get('/user_attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+Route::post('/user_attendance', [AttendanceController::class, 'storeIndex']);/* 勤怠登録画面 */
 /* ミドルウェアを入れる際verifiedを入れる */
-Route::get('/user_detail/{attendance}', [AttendanceController::class, 'show']);/* 勤怠詳細画面 */
+Route::get('/user_detail/{attendance}', [AttendanceController::class, 'show'])->name('attendance.show');/* 勤怠詳細画面 */
 Route::put('/attendance/{attendance}', [AttendanceController::class, 'update'])->name('attendance.update');/* 勤怠詳細 */
 Route::get('/user_list', [AttendanceController::class, 'list']);/* 勤怠一覧 */
 Route::get('/user_stamp_correction_request', [AttendanceController::class, 'requestIndex']);/* 申請一覧 */
 
 /* admin */
-Route::get('/admin_attendance/{attendance}', [AttendanceController::class, 'adminIndex'])->name('attendance.show');
+Route::get('/admin_attendance/{attendance}', [AttendanceController::class, 'adminIndex'])->name('admin.attendance.show');
 Route::put('/admin_attendance/{attendance}', [AttendanceController::class, 'adminUpdate'])
-->name('attendance.update');/* 勤怠詳細画面 */
+->name('admin.attendance.update');/* 勤怠詳細画面 */
 Route::get('/admin_approve/{attendanceRequest}', [AttendanceController::class, 'adminApproveShow'])->name('admin.approve.show');
 Route::put('/admin_approve/{attendanceRequest}', [AttendanceController::class, 'approve'])->name('admin.approve');/* 修正申請承認画面 */
 Route::get('/admin_staff_list', [AttendanceController::class, 'staffListShow']);/* スタッフ一覧 */

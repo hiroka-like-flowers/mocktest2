@@ -7,8 +7,12 @@ use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use Carbon\Carbon;
 use App\Models\Attendance;
-use App\Models\BreakTime;
+use App\Models\BreakModel;
 use App\Models\AttendanceRequest;
+use App\Models\AttendanceHistory;
+use App\Models\BreakHistory;
+use App\Models\AttendanceRequestBreak;
+use App\Models\Admin;
 
 class AttendanceController extends Controller
 {
@@ -34,7 +38,7 @@ class AttendanceController extends Controller
         if($todayAttendance){
             if ($todayAttendance->clock_in && !$todayAttendance->clock_out) {
                 $onBreak = $todayAttendance->breaks()->whereNull('break_end')->exists();
-                $status = $onBreak ? '休憩中' : '勤務中';
+                $status = $onBreak ? '休憩中' : '出勤中';
             } elseif ($todayAttendance->clock_out) {
                 $status = '退勤済';
             }
@@ -44,6 +48,40 @@ class AttendanceController extends Controller
             'attendances' => $attendances, 'currentMonth' => $currentMonth, 'status' => $status,
             'attendance' => $todayAttendance,
         ]);
+    }/* 勤怠登録 */
+
+    public function storeIndex(Request $request)
+    {
+        $action = $request->action;
+
+        if (!auth()->check()) {
+            return redirect('/login');
+        }
+        $userId = auth()->id();
+
+        $attendance = Attendance::firstOrCreate(
+            [
+                'user_id' => $userId,
+                'work_date' => today(),
+            ],
+        );
+        if ($action === 'clock_in') {
+            $attendance->update(['clock_in' => now()]);
+        }
+        if ($action === 'clock_out') {
+            $attendance->update(['clock_out' => now()]);
+        }
+        if ($action === 'break_start') {
+            $attendance->breaks()->create(['break_start' => now()]);
+        }
+        if ($action === 'break_end') {
+            $attendance->breaks()
+            ->whereNull('break_end')
+            ->latest()
+            ->first()
+            ?->update(['break_end' => now()]);
+        }
+        return redirect()->route('attendance.index');
     }/* 勤怠登録 */
 
     public function show(Attendance $attendance)
@@ -63,7 +101,7 @@ class AttendanceController extends Controller
             $currentMonth->copy()->endOfMonth(),
         ])->orderBy('work_date')->get();
         return view('user_list', compact('attendances', 'currentMonth'));
-    }/* ユーザー一覧表示 */
+    }/* 勤怠一覧表示 */
 
     public function clockIn()
     {
@@ -120,30 +158,32 @@ class AttendanceController extends Controller
 
     public function requestIndex()
     {
-        $requests = [];
+        $requests = AttendanceRequest::with('attendance')
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
         return view('user_stamp_correction_request', compact('requests'));
     }/* 修正申請一覧表示 */
 
     public function update(Request $request, Attendance $attendance)
     {
-        $requestRecord = AttendanceRequest::create([
+        AttendanceRequest::create([
             'attendance_id' => $attendance->id,
             'user_id' => auth()->id(),
             'requested_clock_in' => $request->clock_in,
             'requested_clock_out' => $request->clock_out,
-            'reason' => $request->note,
+            'note' => $request->note,
         ]);
 
-        if ($request->breaks) {
-            foreach ($request->breaks as $break) {
-                $requestRecord->breaks()->create([
-                    'break_start' => $break['start'],
-                    'break_end' => $break['end'],
-                ]);
-            }
+        foreach ($request->breaks as $breakId => $break) {
+            BreakModel::where('id', $breakId)->update([
+                'break_start' => $break['start'],
+                'break_end' => $break['end'],
+            ]);
         }
-        return redirect()->back()->with('message', '承認待ちのため修正はできません。');
-    }/* 修正申請 */
+        return back()->with('message', '承認待ちのため修正はできません。');
+    }/* 勤怠詳細・修正申請 */
 
     /* 管理者側 */
     public function adminList(Request $request)
@@ -161,10 +201,13 @@ class AttendanceController extends Controller
     public function adminIndex(Request $request, Attendance $attendance)
     {
         $attendance->load('breaks', 'user');
+        $currentDay = $attendance->work_date;
+
         $hasPendingRequest = AttendanceRequest::where('attendance_id', $attendance->id)
             ->where('status', 'pending')
             ->exists();
-        return view('admin_attendance', compact('attendance', 'hasPendingRequest'));
+
+        return view('admin_attendance', compact('attendance', 'currentDay', 'hasPendingRequest'));
     }/* 管理者側勤怠詳細 */
 
     public function adminUpdate(Request $request, Attendance $attendance)
@@ -190,29 +233,32 @@ class AttendanceController extends Controller
             'status' => 'approved',
         ]);
 
-        foreach ($request->breaks as $breakId => $break) {
-            $breakTime = BreakTime::find($breakId);
+        if ($request->breaks) {
+            foreach ($request->breaks as $breakId => $break) {
+                $breakTime = BreakTime::find($breakId);
 
-            BreakHistory::create([
-                'break_id' => $breakTime->id,
-                'attendance_id' => $attendance->id,
-                'actor_type' => 'admin',
-                'actor_id' => auth()->id(),
-                'before_break_start' => $breakTime->break_start,
-                'after_break_start' => $break['start'],
-                'before_break_end' => $breakTime->break_end,
-                'after_break_end' => $break['end'],
-                'note' => $request->note,
-            ]);
-            $breakTime->update([
-                'break_start' => $break['start'],
-                'break_end' => $break['end'],
-            ]);
+                BreakHistory::create([
+                    'break_id' => $breakTime->id,
+                    'attendance_id' => $attendance->id,
+                    'actor_type' => 'admin',
+                    'actor_id' => auth()->id(),
+                    'before_break_start' => $breakTime->break_start,
+                    'after_break_start' => $break['start'],
+                    'before_break_end' => $breakTime->break_end,
+                    'after_break_end' => $break['end'],
+                    'note' => $request->note,
+                ]);
+                $breakTime->update([
+                    'break_start' => $break['start'],
+                    'break_end' => $break['end'],
+                ]);
+            }
         }
+
         return back()->with('success', '承認済み');
     }/* 管理者側勤怠詳細 */
 
-    /* public function adminApproveShow(AttendanceRequest $attendanceRequest)
+    public function adminApproveShow(AttendanceRequest $attendanceRequest)
     {
         $attendanceRequest->load('attendance.breaks', 'user');
 
@@ -222,41 +268,32 @@ class AttendanceController extends Controller
             'attendanceRequest' => $attendanceRequest,
         ]);
     }/* 管理者側修正申請 */
-    public function adminApproveShow($id)
-    {
-        $attendanceRequest = AttendanceRequest::find($id);
-        if (!$attendanceRequest) {
-            abort(404, '申請データは存在しない');
-        }
-        $attendanceRequest->load('attendance.breaks', 'user');
-        return view('admin_approve', [
-            'attendance' => $attendanceRequest->attendance,
-            'user' => $attendanceRequest->user,
-            'attendanceRequest' => $attendanceRequest,
-        ]);
-    }/* テスト用。後で消す */
 
     public function approve(AttendanceRequest $attendanceRequest)
     {
         DB::transaction(function () use ($attendanceRequest) {
             $attendance = $attendanceRequest->attendance;
+
             $attendance->update([
                 'clock_in' => $attendanceRequest->requested_clock_in,
                 'clock_out' => $attendanceRequest->requested_clock_out,
+                'note' => $attendanceRequest->note,
             ]);
 
-            foreach ($attendance->breaks as $break) {
-                $break->update([
-                    'break_start' => $break->requested_break_start,
-                    'break_end' => $break->requested_break_end,
-                ]);
+            foreach ($attendanceRequest->requestBreaks as $index => $requestBreak) {
+                if (isset($attendance->breaks[$index])){
+                    $attendance->breaks[$index]->update([
+                        'break_start' => $requestBreak->requested_break_start,
+                        'break_end' => $requestBreak->requested_break_end,
+                    ]);
+                }
             }
             $attendanceRequest->update([
                 'status' => 'approved'
             ]);
         });
 
-        return back()->with('success', '修正済み');
+        return back()->with('success', '承認済み');
     }/* 管理者側修正申請 */
 
     public function staffListShow()
@@ -271,22 +308,14 @@ class AttendanceController extends Controller
         ? Carbon::parse($request->month)->startOfMonth()
         : now()->startOfMonth();
 
-        /* $user = User::findOrFail($user_id);　Seeding入れたら下を消す */
-        $user = User::find($user_id);
-        if (!$user) {
-            $user = (object)[
-                'id' => 0,
-                'name' => 'テストユーザー',
-            ];
-        }
+        $user = User::findOrFail($user_id);
 
-        $attendances = collect();
-        /* $attendances = Attendance::where('user_id', $user_id)
+        $attendances = Attendance::with('breaks')->where('user_id', $user_id)
         ->whereBetween('work_date', [
             $currentMonth->copy()->startOfMonth(),
             $currentMonth->copy()->endOfMonth(),
         ])->orderBy('work_date')
-        ->get(); Seeding入れたら上を消す*/
+        ->get();
 
         return view('admin_staff', compact('user', 'attendances', 'currentMonth', 'user_id'));
     }/* 管理者側スタッフ別勤怠一覧表示 */

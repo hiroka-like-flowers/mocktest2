@@ -19,7 +19,7 @@
             承認待ちのため修正はできません。
         </p>
     @else
-        <form class="detail-form" action="{{ route('attendance.update', $attendance->id) }}" method="POST">
+        <form class="detail-form" action="{{ route('admin.attendance.update', $attendance->id) }}" method="POST">
             @csrf
             @method('PUT')
             <div class="detail-form__group">
