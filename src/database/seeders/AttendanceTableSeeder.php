@@ -22,27 +22,36 @@ class AttendanceTableSeeder extends Seeder
         $users = User::all();
 
         foreach ($users as $user) {
-            for ($i = 0; $i < 6; $i++) {
-                $date = Carbon::today()->subDays($i);
+            $existingDates = Attendance::where('user_id', $user->id)
+            ->pluck('work_date')
+            ->map(fn ($d) => \Carbon\Carbon::parse($d)->toDateString())
+            ->toArray();
 
-                $attendance = Attendance::create([
-                    'user_id' => $user->id,
-                    'work_date' => $date,
-                    'clock_in' => $date->copy()->setTime(9, 0),
-                    'clock_out' => $date->copy()->setTime(18, 0),
-                    'note' => null,
-                    'status' => 'approved',
-                ]);
-                BreakModel::create([
-                    'attendance_id' => $attendance->id,
-                    'break_start' => $date->copy()->setTime(12, 0),
-                    'break_end' => $date->copy()->setTime(13, 0),
-                ]);
-                BreakModel::create([
-                    'attendance_id' => $attendance->id,
-                    'break_start' => $date->copy()->setTime(15, 0),
-                    'break_end' => $date->copy()->setTime(15, 15),
-                ]);
+            $created = count($existingDates);
+
+            for ($i = 0; $created < 50 && $i < 120; $i++) {
+                $date = Carbon::today()->subDays($i)->toDateString();
+                if (!in_array($date, $existingDates)) {
+                    $attendance = Attendance::create([
+                        'user_id' => $user->id,
+                        'work_date' => $date,
+                        'clock_in' => "$date 09:00:00",
+                        'clock_out' => "$date 18:00:00",
+                        'note' => null,
+                        'status' => 'approved',
+                    ]);
+                    BreakModel::create([
+                        'attendance_id' => $attendance->id,
+                        'break_start' => "$date 12:00:00",
+                        'break_end' => "$date 13:00:00",
+                    ]);
+                    BreakModel::create([
+                        'attendance_id' => $attendance->id,
+                        'break_start' => "$date 15:00:00",
+                        'break_end' => "$date 15:15:00",
+                    ]);
+                    $created++;
+                }
             }
         }
     }

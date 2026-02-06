@@ -1,7 +1,7 @@
 @extends('layouts.default')
 
 @section('css')
-<link rel="stylesheet" href="{{ asset('/css/auth/mail.css')  }}">
+<link rel="stylesheet" href="{{ asset('/css/mail.css')  }}">
 @endsection
 
 @section('content')

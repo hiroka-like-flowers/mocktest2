@@ -16,6 +16,7 @@ class CreateAttendanceRequestBreaksTable extends Migration
         Schema::create('attendance_request_breaks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('attendance_request_id')->constrained()->onDelete('cascade');
+            $table->foreignId('break_id')->nullable()->constrained('breaks')->after('attendance_request_id')->onDelete('cascade');
             $table->dateTime('requested_break_start')->nullable();
             $table->dateTime('requested_break_end')->nullable();
             $table->timestamps();
@@ -29,6 +30,8 @@ class CreateAttendanceRequestBreaksTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('attendance_request_breaks');
+        Schema::table('attendance_request_breaks', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('break_id');
+        });
     }
 }

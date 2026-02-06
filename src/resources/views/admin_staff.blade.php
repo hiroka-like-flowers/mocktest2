@@ -18,16 +18,16 @@
         <thead>
             <tr class="month_navigation">
                 <th class="prev_month">
-                    <a href="{{ route('admin.staff', ['user_id' => $user->id, 'month' => $currentMonth->copy()->subMonth()->format('Y-m') ]) }}">←前月</a>
+                    <a href="{{ route('admin.staff', ['user' => $user->id, 'month' => $currentMonth->copy()->subMonth()->format('Y-m') ]) }}">←前月</a>
                 </th>
                 <th class="current_month">
-                    <form action="{{ route('admin.staff', ['user_id' => $user->id]) }}" method="GET">
+                    <form action="{{ route('admin.staff', ['user' => $user->id]) }}" method="GET">
                         <button type="submit">🗓️</button>
                         {{ $currentMonth->format('Y/m') }}
                     </form>
                 </th>
                 <th class="next_month">
-                <a href="{{ route('admin.staff',     ['user_id' => $user->id, 'month' => $currentMonth->copy()->addMonth()->format('Y-m') ]) }}">翌月→</a>
+                <a href="{{ route('admin.staff',     ['user' => $user->id, 'month' => $currentMonth->copy()->addMonth()->format('Y-m') ]) }}">翌月→</a>
                 </th>
             </tr>
         </thead>

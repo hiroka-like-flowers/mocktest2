@@ -32,7 +32,7 @@
                     {{ $user->email }}
                 </td>
                 <td class="table--content">
-                    <a href="{{ url('/admin_staff/' . $user->id) }}" class="detail_link">詳細</a>
+                    <a href="{{ route('admin.staff', $user->id) }}" class="detail_link">詳細</a>
                 </td>
             </tr>
             @endforeach

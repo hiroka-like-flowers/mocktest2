@@ -1,0 +1,33 @@
+.mail_notice--div {
+    width: 50%;
+    margin: 20vh auto 0 auto;
+    padding: 20px 40px;
+}
+
+.mail_notice--header {
+    padding: 10px 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mail_resend--form {
+    margin: 20px 0;
+}
+
+.mail_resend--button {
+    width: 150px;
+    height: 60px;
+    border-radius: 5px;
+    background: rgba(189, 189, 189, 0.804);
+    color: black;
+    font-weight: bold;
+    text-align: center;
+    margin-left: 250px;
+}
+
+.mail_resend {
+    display: block;
+    margin-top: 30px;
+    text-align: center;
+    color: #218de0a8;
+}

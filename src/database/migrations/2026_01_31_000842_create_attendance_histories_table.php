@@ -16,11 +16,11 @@ class CreateAttendanceHistoriesTable extends Migration
         Schema::create('attendance_histories', function (Blueprint $table) {
             $table->id();
             $table->foreignId('attendance_id')->constrained('attendances')->onDelete('cascade');
-            $table->foreignId('admin_id')->constrained('users')->onDelete('cascade');
             $table->dateTime('before_clock_in')->nullable();
             $table->dateTime('after_clock_in')->nullable();
             $table->dateTime('before_clock_out')->nullable();
             $table->dateTime('after_clock_out')->nullable();
+            $table->text('note')->nullable();
             $table->string('actor_type')->comment('user or admin');
             $table->unsignedBigInteger('actor_id');
             $table->timestamps();

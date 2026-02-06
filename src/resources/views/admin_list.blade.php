@@ -18,16 +18,16 @@
         <thead>
             <tr class="month_navigation">
                 <th class="prev_month">
-                    <a href="{{ route('attendance.index', ['day' => $currentDay->copy()->subDay()->format('m-d') ]) }}">←前日</a>
+                    <a href="{{ route('admin.attendance.list', ['day' => $currentDay->copy()->subDay()->format('Y-m-d') ]) }}">←前日</a>
                 </th>
                 <th class="current_month">
-                    <form action="{{ route('attendance.index') }}" method="GET">
+                    <form action="{{ route('admin.attendance.list') }}" method="GET">
                         <button type="submit">🗓️</button>
                         {{ $currentDay->format('Y/m/d') }}
                     </form>
                 </th>
                 <th class="next_month">
-                    <a href="{{ route('attendance.index', ['day' => $currentDay->copy()->addDay()->format('m-d') ]) }}">翌日→</a>
+                    <a href="{{ route('admin.attendance.list', ['day' => $currentDay->copy()->addDay()->format('Y-m-d') ]) }}">翌日→</a>
                 </th>
             </tr>
         </thead>

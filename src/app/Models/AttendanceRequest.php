@@ -30,7 +30,7 @@ class AttendanceRequest extends Model
 
     public function requestBreaks()
     {
-        return $this->hasMany(AttendanceRequestBreak::class);
+        return $this->hasMany(AttendanceRequestBreak::class, 'attendance_request_id');
     }
 
     public function user()

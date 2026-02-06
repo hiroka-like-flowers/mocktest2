@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class AddNoteToAttendanceHistoriesTable extends Migration
+class AddIsAdminToUsersTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class AddNoteToAttendanceHistoriesTable extends Migration
      */
     public function up()
     {
-        Schema::table('attendance_histories', function (Blueprint $table) {
-            $table->text('note')->nullable()->after('after_clock_out');
+        Schema::table('users', function (Blueprint $table) {
+            //
         });
     }
 
@@ -25,8 +25,8 @@ class AddNoteToAttendanceHistoriesTable extends Migration
      */
     public function down()
     {
-        Schema::table('attendance_histories', function (Blueprint $table) {
-            $table->dropColumn('note');
+        Schema::table('users', function (Blueprint $table) {
+            //
         });
     }
 }

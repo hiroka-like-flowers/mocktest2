@@ -35,12 +35,12 @@
         </div>
         <div class="detail-form__group">
             <div class="detail-form__heading">
-                <span class="detail-form__heading-name">出勤・退勤</span>
+                <span class="detail-form__heading-name__a">出勤・退勤</span>
             </div>
-            <div class="detail-form__content-name">
-                <input type="time" name="clock_in"  value="{{ optional($attendance->clock_in)->format('H:i') }}"  readonly>
+            <div class="detail-form__content-name__a">
+                <input type="time" class="detail-form__input-unit" name="clock_in"  value="{{ optional($attendance->clock_in)->format('H:i') }}"  readonly>
                 <span class="working-time">~</span>
-                <input type="time" name="clock_out"  value="{{ optional($attendance->clock_out)->format('H:i') }}" readonly>
+                <input type="time" class="detail-form__input-unit" name="clock_out"  value="{{ optional($attendance->clock_out)->format('H:i') }}" readonly>
             </div>
         </div>
         @foreach ($attendance->breaks as $index => $break)
@@ -66,7 +66,7 @@
         @if($attendanceRequest->status === 'pending')
             <button class="detail-button" type="submit">承認</button>
         @else
-            <button class="detail-button" disabled>承認済み</button>
+            <button class="detail-button_a" disabled>承認済み</button>
         @endif
     </form>
 </div>

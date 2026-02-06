@@ -1,0 +1,100 @@
+.title {
+    margin: 0 0 30px 135px;
+    font-size: 25px;
+    font-weight: bold;
+    border-left: 15px solid #000;
+}
+
+.table_header {
+    width: 1000px;
+    margin: 0 auto 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.month_navigation th {
+    width: 33.33%;
+}
+
+.prev_month {
+    text-align: left;
+}
+
+.prev_month a {
+    text-decoration: none;
+    color: #8c8b8b;
+}
+
+.current_month {
+    font-weight: bold;
+    text-align: center;
+}
+
+.next_month {
+    text-align: right;
+}
+
+.next_month a {
+    text-decoration: none;
+    color: #8c8b8b;
+}
+
+.user_table {
+    width: 1000px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.table_row:first-child {
+    background-color: #fff;
+    position: relative;
+    border-top: #e7e7e7 3px solid;
+}
+
+.table-header_work-date {}
+.table-header_clock-in {}
+.table-header_clock-out {}
+.table-header_break-time {}
+.table-header_total {}
+.table-header_detail {}
+
+.table--content {
+    padding: 18px 40px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.table--content:first-of-type {
+    text-align: left;
+}
+
+.table_row:last-child {
+    border: none;
+}
+
+.table_row {
+    border-bottom: #e7e7e7 1px solid;
+    color: #8c8b8b;
+}
+
+.detail_link {
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.button {
+    margin-top: 15px;
+}
+.CSV-button {
+    border-radius: 8px;
+    width: 130px;
+    height: 40px;
+    background-color: black;
+    color: #fff;
+    font-weight: bold;
+    margin-left: 1010px;
+}

@@ -35,12 +35,12 @@
         </div>
         <div class="detail-form__group">
             <div class="detail-form__heading">
-                <span class="detail-form__heading-name">出勤・退勤</span>
+                <span class="detail-form__heading-name__a">出勤・退勤</span>
             </div>
-            <div class="detail-form__content-name">
-                <input type="time" name="clock_in"  value="{{ optional($attendance->clock_in)->format('H:i') }}" >
+            <div class="detail-form__content-name__a">
+                <input type="time" class="detail-form__input-unit" name="clock_in"  value="{{ optional($attendance->clock_in)->format('H:i') }}" >
                 <span class="working-time">~</span>
-                <input type="time" name="clock_out"  value="{{ optional($attendance->clock_out)->format('H:i') }}" >
+                <input type="time" class="detail-form__input-unit" name="clock_out"  value="{{ optional($attendance->clock_out)->format('H:i') }}" >
             </div>
         </div>
         @foreach ($attendance->breaks as $break)
@@ -63,6 +63,9 @@
                 <textarea name="note" class="detail-form__textarea" >{{ old('note', $attendance->note) }}</textarea>
             </div>
         </div>
+        @error('breaks')
+            <p class="detail-error-message">{{ $message }}</p>
+        @enderror
         <button class="detail-button" type="submit">修正</button>
         @if (session('message'))
             <p class="detail-message">{{ session('message') }}</p>
