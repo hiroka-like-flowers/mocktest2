@@ -18,16 +18,16 @@
         <thead>
             <tr class="month_navigation">
                 <th class="prev_month">
-                    <a href="{{ route('attendance.index', ['month' => $currentMonth->copy()->subMonth()->format('Y-m') ]) }}">←前月</a>
+                    <a href="{{ route('user.list', ['month' => $currentMonth->copy()->subMonth()->format('Y-m') ]) }}">←前月</a>
                 </th>
                 <th class="current_month">
-                    <form action="{{ route('attendance.index') }}" method="GET">
+                    <form action="{{ route('user.list') }}" method="GET">
                         <button type="submit">🗓️</button>
                         {{ $currentMonth->format('Y/m') }}
                     </form>
                 </th>
                 <th class="next_month">
-                    <a href="{{ route('attendance.index', ['month' => $currentMonth->copy()->addMonth()->format('Y-m') ]) }}">翌月→</a>
+                    <a href="{{ route('user.list', ['month' => $currentMonth->copy()->addMonth()->format('Y-m') ]) }}">翌月→</a>
                 </th>
             </tr>
         </thead>

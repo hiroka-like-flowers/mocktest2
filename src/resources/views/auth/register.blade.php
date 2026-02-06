@@ -5,14 +5,14 @@
 
 <!-- css読み込み -->
 @section('css')
-<link rel="stylesheet" href="{{ asset('/css/auth/register.css')  }}">
+<link rel="stylesheet" href="{{ asset('/css/authentication.css')  }}">
 @endsection
 
 <!-- 本体 -->
 @section('content')
 
 @include('components.user_header')
-<form action="/register" method="post" class="authenticate center">
+<form action="{{ route('register') }}" method="post" class="authenticate center">
     @csrf
     <h1 class="page__title">会員登録</h1>
     <label for="name" class="entry__name">名前</label>
@@ -39,6 +39,6 @@
     <label for="password_confirm" class="entry__name">パスワード確認</label>
     <input name="password_confirmation" id="password_confirm" type="password" class="input">
     <button class="btn btn--big">登録する</button>
-    <a href="/login" class="link">ログインはこちら</a>
+    <a href="{{ route('login') }}" class="link">ログインはこちら</a>
 </form>
 @endsection

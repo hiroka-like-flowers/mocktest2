@@ -48,7 +48,7 @@
                         {{ $request->attendance->work_date->format('Y/m/d') }}
                     </td>
                     <td class="table--content">
-                        {{ $request->reason }}
+                        {{ $request->note }}
                     </td>
                     <td class="table--content">
                         {{ $request->created_at->format('Y/m/d') }}

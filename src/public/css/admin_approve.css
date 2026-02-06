@@ -1,0 +1,71 @@
+.title {
+    margin: 0 0 30px 135px;
+    font-size: 25px;
+    font-weight: bold;
+    border-left: 15px solid #000;
+}
+
+.detail-form__group {
+    width: 1000px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border: 1px solid #e7e7e7;
+    display: flex;
+    align-items: center;
+}
+
+.detail-form__heading-name {
+    color: #8c8b8b;
+    margin-left: 40px;
+}
+
+.detail-form__content-name {
+    margin-left: 300px;
+}
+
+.detail-form__heading-name__a {
+    color: #8c8b8b;
+    margin-left: 20px;
+}
+
+.detail-form__content-name__a {
+    margin-left: 270px;
+}
+
+.detail-form__input {
+    border: none;
+    font-weight: bold;
+}
+
+.working-time {
+    align-items: center;
+}
+
+.detail-form__input-unit {
+    border: none;
+    font-weight: bold;
+}
+
+.detail-form__textarea {
+    width: 400px;
+    height: 60px;
+    font-weight: bold;
+}
+
+.detail-button {
+    background-color: black;
+    color: #fff;
+    border-radius: 10px;
+    width: 100px;
+    height: 40px;
+    margin: 10px 0 0 1000px;
+}
+.detail-button_a {
+    background-color: gray;
+    color: #fff;
+    border-radius: 10px;
+    width: 100px;
+    height: 40px;
+    margin: 10px 0 0 1000px;
+}

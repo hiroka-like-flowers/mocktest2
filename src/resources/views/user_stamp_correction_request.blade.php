@@ -5,7 +5,7 @@
 
 <!-- css読み込み -->
 @section('css')
-<link rel="stylesheet" href="{{ asset('/css/user_stamp_correction_request.css')  }}">
+<link rel="stylesheet" href="{{ asset('/css/user_stamp.css')  }}">
 @endsection
 
 <!-- 本体 -->
@@ -16,8 +16,12 @@
     <h1 class="title">申請一覧</h1>
     <div class="border">
         <ul class="border_list">
-            <li><a href="">承認待ち</a></li>
-            <li><a href="">承認済み</a></li>
+            <li>
+                <a href="{{ route('user.request.list', ['status' => 'pending']) }}" class="{{ $status === 'pending' ? 'active' : '' }}">承認待ち</a>
+            </li>
+            <li>
+                <a href="{{ route('user.request.list', ['status' => 'approved']) }}" class="{{ $status === 'approved' ? 'active' : '' }}">承認済み</a>
+            </li>
         </ul>
     </div>
     <table class="user_table">
@@ -55,7 +59,7 @@
                         {{ $request->created_at->format('Y/m/d') }}
                     </td>
                     <td class="table--content">
-                        <a href="/attendance/detail/{id}" class="detail_link">詳細</a>
+                        <a href="{{ route('attendance.show', $request->attendance->id) }}" class="detail_link">詳細</a>
                     </td>
                 </tr>
                 @endforeach

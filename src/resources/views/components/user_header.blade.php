@@ -3,16 +3,22 @@
 </div>
 <header class="header">
     <div class="header__logo">
-        <a href="/"><img src="{{ asset('img/logo.png') }}" alt="ロゴ"></a>
+        <a href="/"><img src="{{ asset('storage/logo.png') }}" alt="ロゴ"></a>
     </div>
     @if( !in_array(Route::currentRouteName(), ['register', 'login', 'verification.notice']) )
     <nav class="header__nav">
         <ul>
-            <li><a href="/user_attendance">勤怠</a></li>
-            <li><a href="/user_list">勤怠一覧</a></li>
-            <li><a href="/user_stamp_correction_request">申請</a></li>
-            <li>
-                <form action="/logout" method="post">
+            <li class="header__nav-content">
+                <a href="{{ route('attendance.index') }}">勤怠</a>
+            </li>
+            <li class="header__nav-content">
+                <a href="{{ route('user.list') }}">勤怠一覧</a>
+            </li>
+            <li class="header__nav-content">
+                <a href="{{ route('user.request.list') }}">申請</a>
+            </li>
+            <li class="header__nav-content">
+                <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button class="header__logout">ログアウト</button>
                 </form>

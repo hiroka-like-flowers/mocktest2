@@ -1,0 +1,41 @@
+.title {
+    margin: 0 0 30px 135px;
+    font-size: 25px;
+    font-weight: bold;
+    border-left: 15px solid #000;
+}
+
+.user_table {
+    width: 1000px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.table_row:first-child {
+    background-color: #fff;
+    position: relative;
+    border-top: #e7e7e7 3px solid;
+}
+
+.table--content {
+    padding: 18px 40px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.table_row:last-child {
+    border: none;
+}
+
+.table_row {
+    border-bottom: #e7e7e7 1px solid;
+    color: #8c8b8b;
+}
+
+.detail_link {
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+}

@@ -35,7 +35,6 @@ class Attendance extends Model
     {
         return $this->hasMany(BreakModel::class);
     }
-
     public function totalBreakMinutes()
     {
         return $this->breaks->whereNotNull('break_end')->sum(fn ($break) => $break->break_end->diffInMinutes($break->break_start));

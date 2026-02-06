@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -15,35 +16,34 @@ use Illuminate\Support\Facades\Route;
 |
 */
 /* user */
-Route::get('/user_attendance', [AttendanceController::class, 'index'])->name('attendance.index');
-Route::post('/user_attendance', [AttendanceController::class, 'storeIndex']);/* 勤怠登録画面 */
-/* ミドルウェアを入れる際verifiedを入れる */
-Route::get('/user_detail/{attendance}', [AttendanceController::class, 'show'])->name('attendance.show');/* 勤怠詳細画面 */
-Route::put('/attendance/{attendance}', [AttendanceController::class, 'update'])->name('attendance.update');/* 勤怠詳細 */
-Route::get('/user_list', [AttendanceController::class, 'list']);/* 勤怠一覧 */
-Route::get('/user_stamp_correction_request', [AttendanceController::class, 'requestIndex']);/* 申請一覧 */
-
+Route::middleware(['auth'])->group(function () {
+    Route::get('/attendance', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::post('/attendance', [AttendanceController::class, 'storeIndex']);/* 勤怠登録画面 */
+    Route::get('/attendance/list', [AttendanceController::class, 'list'])->name('user.list');/* 勤怠一覧 */
+    Route::get('/attendance/detail/{attendance}', [AttendanceController::class, 'show'])->name('attendance.show');/* 勤怠詳細画面 */
+    Route::put('/attendance/{attendance}', [AttendanceController::class, 'update'])->name('attendance.update');/* 勤怠詳細 */
+    Route::get('/stamp_correction_request/list', [AttendanceController::class, 'requestIndex'])->name('user.request.list');/* 申請一覧 */
+    Route::post('/logout', [UserController::class, 'Userlogout'])->name('logout');
+});
 /* admin */
-Route::get('/admin_attendance/{attendance}', [AttendanceController::class, 'adminIndex'])->name('admin.attendance.show');
-Route::put('/admin_attendance/{attendance}', [AttendanceController::class, 'adminUpdate'])
-->name('admin.attendance.update');/* 勤怠詳細画面 */
-Route::get('/admin_approve/{attendanceRequest}', [AttendanceController::class, 'adminApproveShow'])->name('admin.approve.show');
-Route::put('/admin_approve/{attendanceRequest}', [AttendanceController::class, 'approve'])->name('admin.approve');/* 修正申請承認画面 */
-Route::get('/admin_staff_list', [AttendanceController::class, 'staffListShow']);/* スタッフ一覧 */
-Route::get('/admin_staff/{user_id}', [AttendanceController::class, 'staffList'])->name('admin.staff');/* スタッフ別勤怠一覧 */
-Route::get('/admin_list', [AttendanceController::class, 'adminList']);/* 勤怠一覧 */
-Route::get('/admin_stamp_correction_request', [AttendanceController::class, 'adminRequestList'])->name('admin.request.list');/* 申請一覧 */
-
-/* auth */
-Route::get('/auth/user_login', function () {
-    return view('auth/user_login');
+Route::prefix('admin')->middleware(['admin'])->group(function () {
+    Route::get('/attendance/list', [AttendanceController::class, 'adminList'])->name('admin.attendance.list');/* 勤怠一覧 */
+    Route::get('/attendance/{attendance}', [AttendanceController::class, 'adminIndex'])->name('admin.attendance.show');
+    Route::put('/attendance/{attendance}', [AttendanceController::class, 'adminUpdate'])->name('admin.attendance.update');/* 勤怠詳細画面 */
+    Route::get('/staff/list', [AttendanceController::class, 'staffListShow'])->name('admin.staff.list');/* スタッフ一覧 */
+    Route::get('/attendance/staff/{user}', [AttendanceController::class, 'staffList'])->name('admin.staff');/* スタッフ別勤怠一覧 */
+    Route::get('/stamp_correction_request/list', [AttendanceController::class, 'adminRequestList'])->name('admin.request.list');/* 申請一覧 */
+    Route::get('/stamp_correction_request/approve/{attendanceRequest}', [AttendanceController::class, 'adminApproveShow'])->name('admin.approve.show');
+    Route::put('/stamp_correction_request/approve/{attendanceRequest}', [AttendanceController::class, 'approve'])->name('admin.approve');/* 修正申請承認画面 */
+    Route::post('/logout', [UserController::class, 'Adminlogout'])->name('admin.logout');
 });
-Route::get('/auth/register', function () {
-    return view('auth.register');
-});
-Route::get('/auth/admin_login', function () {
-    return view('auth/admin_login');
+Route::post('/register', [UserController::class, 'storeUser'])->name('register');
+Route::post('/login', [UserController::class, 'loginUser'])->name('login');
+Route::post('/admin/login', [UserController::class, 'loginAdmin'])->name('admin.login');
+Route::get('/admin/login', function () {
+    return view('auth.admin_login');
 });
 Route::get('/auth/mail', function () {
     return view('auth/mail');
 });
+
